@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Person Class Hierarchy</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e5e7eb, #f3f4f6);
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .italic {
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+// Base Class
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  introduce() {
+    return `Hello, my name is ${this.name}.`;
+  }
+}
+
+// Student inherits Person
+class Student extends Person {
+  constructor(name, age, major) {
+    super(name, age);
+    this.major = major;
+  }
+
+  introduce() {
+    return `Hello, my name is ${this.name} and I'm studying ${this.major}.`;
+  }
+}
+
+// Teacher inherits Person
+class Teacher extends Person {
+  constructor(name, age, subject) {
+    super(name, age);
+    this.subject = subject;
+  }
+
+  introduce() {
+    return `Hello, my name is ${this.name} and I teach ${this.subject}.`;
+  }
+}
+
+// React Component
+function Card({ title, age, intro, extra }) {
+  return (
+    <div className="card">
+      <h2>{title}</h2>
+      <p><strong>Age:</strong> {age}</p>
+      <p className="italic">{intro}</p>
+      {extra && <p>{extra}</p>}
+    </div>
+  );
+}
+
+function App() {
+  const person = new Person("Alex Johnson", 30);
+  const student = new Student("Emma Watson", 20, "Computer Science");
+  const teacher = new Teacher("Dr. James Wilson", 45, "Mathematics");
+
+  return (
+    <div>
+      <h1>Person Class Hierarchy</h1>
+
+      <Card
+        title="Alex Johnson (Person)"
+        age={person.age}
+        intro={person.introduce()}
+      />
+
+      <Card
+        title="Emma Watson (Student)"
+        age={student.age}
+        intro={student.introduce()}
+        extra={`Major: ${student.major}`}
+      />
+
+      <Card
+        title="Dr. James Wilson (Teacher)"
+        age={teacher.age}
+        intro={teacher.introduce()}
+        extra={`Subject: ${teacher.subject}`}
+      />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>
